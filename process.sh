@@ -40,7 +40,7 @@ Rscript "R/6.7_oval annotation.R" # Fig. 2
 
 # Training
 sbatch "sh/2.3_train ${modelName}.sh"
-Rscript "R/6.4_trainingHistory.R" ${modelName} # after 2.3; Fig. A.2
+Rscript "R/6.4_trainingHistory.R" ${modelName} # after 2.3
 
 # Data pre-processing - Testing tiles
 sbatch "sh/4.0.0_prepare testing data mask.sh"
@@ -69,8 +69,8 @@ Rscript "R/5.2_compare submission results.R" # Fig. 7
 # Analyses
 Rscript "R/6.0_get training statistics.R" # after 2.1.0
 Rscript "R/6.1_get testing statistics.R" # after 1.5
-Rscript "R/6.2_combine statistics.R" # after 5.1; Table A.1, Table A.2
+Rscript "R/6.2_combine statistics.R" # after 5.1; Table 1
 Rscript "R/6.3_location.R" # after 6.2; Fig. 1
 Rscript "R/6.5.0_analyze segmentation and crown density.R" $modelName # Fig. 5
 Rscript "R/6.5.1_tree density of common testing plots.R" $modelName
-Rscript "R/6.5.2_analyze segmentation and crown density plot level submission.R" $modelName # Fig. A.3
+Rscript "R/6.5.2_analyze segmentation and crown density plot level submission.R" $modelName
