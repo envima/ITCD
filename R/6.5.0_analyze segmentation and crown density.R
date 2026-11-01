@@ -11,7 +11,7 @@ results$by_site$F1score <- 2 * results$by_site$precision * results$by_site$recal
 
 # calculate site density
 dfEval <- read.csv(file.path("out", "analysis", "dfEval.csv"))
-dfEval$density <- dfEval$crowns / dfEval$files / (0.4 * 0.4) # crown per km^2
+dfEval$density <- dfEval$crowns / dfEval$files / (0.4 * 0.4) # crown per ha^2
 
 # merge data
 df <- merge(dfEval, results$by_site, by.x = "site", by.y = "Site")
@@ -25,7 +25,7 @@ map_plot <- ggplot() +
   ylim(0, 0.75) +
   xlim(0, 1000) +
   geom_text_repel(data = df, vjust = 0.2, aes(x = density, y = F1score, label = site), size = 3.8, family = "Times") + # Labels
-  labs(title = NULL, x = expression("Crowns per km"^2), y = "F1-score") + 
+  labs(title = NULL, x = expression("Crowns per ha"^2), y = "F1-score") + 
   theme_minimal() + # A clean theme for the map
   theme(
     panel.grid = element_blank(), # remove grid
